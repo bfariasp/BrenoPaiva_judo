@@ -1,47 +1,70 @@
-
-@import "tailwindcss";
+/* =========================================
+   IDENTIDADE VISUAL: SENSEI BRENO PAIVA
+   Azul-marinho e laranja pastel, areia e papel,
+   preto e dourado da faixa bordada.
+   ========================================= */
 
 :root {
-  --background: #faf9f6;
-  --foreground: #20232b;
+  --blue: #162a52;
+  --blue-night: #0c1930;
+  --orange: #f6b184;
+  --coral: #d58765;
+  --paper: #f7f6f1;
+  --sand: #d9cbb4;
+  --sand-light: #eee8dc;
+  --white: #ffffff;
+  --logo-white: #fdfeff;
+  --belt: #0c0c0e;
+  --gold: #e9bd62;
+  --text: #0c1930;
+  --text-soft: #45516a;
+  --line: #dedad0;
 
-  --blue: #b9dcf5;
-  --blue-strong: #78b9e8;
-  --yellow: #ffda45;
-  --pink: #f3a6c7;
-  --pink-light: #f9dce8;
-  --paper: #fffefa;
-  --muted: #6c6d75;
-  --line: #deddd7;
+  --font: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+
+  --page-padding: max(24px, 6vw, calc((100vw - 1240px) / 2));
+  --section-space: clamp(72px, 9vw, 128px);
+  --header-height: 84px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 a {
@@ -49,141 +72,945 @@ a {
   text-decoration: none;
 }
 
-button {
-  font: inherit;
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2 {
+  font-stretch: 64%;
+  font-weight: 850;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(3rem, 6.4vw, 5.75rem);
+}
+
+h3,
+h4,
+h5 {
+  font-stretch: 80%;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background: var(--yellow);
-  color: var(--foreground);
+  background: var(--orange);
+  color: var(--blue-night);
 }
 
-::focus-visible {
-  outline: 2px solid var(--foreground);
+a:focus-visible {
+  outline: 3px solid var(--orange);
   outline-offset: 4px;
 }
 
-.page-shell {
-  width: min(100% - 48px, 1240px);
-  margin-inline: auto;
+.contact a:focus-visible {
+  outline-color: var(--blue-night);
+}
+
+.period {
+  color: var(--coral);
+}
+
+.hero .period {
+  color: var(--orange);
 }
 
 .section {
-  padding-block: 112px;
-  border-top: 1px solid var(--line);
+  padding: var(--section-space) var(--page-padding);
 }
 
-.eyebrow {
-  display: inline-flex;
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  min-height: var(--header-height);
   align-items: center;
-  gap: 9px;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px var(--page-padding);
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  background: var(--blue);
+  color: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.3rem;
+  font-stretch: 72%;
+  font-weight: 800;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--logo-white);
+  box-shadow: 3px 3px 0 var(--sand);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.navigation a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.navigation a:hover {
+  border-bottom-color: var(--orange);
+}
+
+.navigation .navigation-contact {
+  padding: 8px 20px;
+  border: 0;
+  background: var(--orange);
+  color: var(--blue-night);
   font-weight: 700;
-  letter-spacing: 0.13em;
+}
+
+.navigation .navigation-contact:hover {
+  background: var(--white);
+}
+
+/* =========================================
+   APRESENTAÇÃO
+   ========================================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 0 var(--page-padding);
+  overflow: hidden;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 36px 0;
+}
+
+.hero-role {
+  max-width: 38ch;
+  padding-left: 16px;
+  border-left: 5px solid var(--orange);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-stretch: 78%;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.eyebrow::before {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--pink);
-  content: "";
+.hero h1 {
+  margin: 22px 0;
+  font-size: clamp(4.5rem, min(11vw, 16vh), 11rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
 }
 
-.section-title {
-  font-size: clamp(2.4rem, 5.5vw, 5rem);
-  line-height: 0.98;
-  letter-spacing: -0.075em;
+.hero h1 span {
+  display: block;
+}
+
+.hero-tagline {
+  max-width: 25ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 26px;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.button-orange {
+  background: var(--orange);
+  color: var(--blue-night);
+}
+
+.button-orange:hover {
+  background: var(--white);
+}
+
+.button-outline {
+  border-color: rgb(255 255 255 / 0.65);
+}
+
+.button-outline:hover {
+  background: var(--white);
+  color: var(--blue);
+}
+
+.button-blue {
+  background: var(--blue-night);
+  color: var(--white);
+}
+
+.button-blue:hover {
+  background: var(--white);
+  color: var(--blue-night);
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.hero-ring {
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  height: min(90%, 660px);
+  aspect-ratio: 1;
+  max-width: none;
+  fill: none;
+  transform: translate(-50%, -50%);
+}
+
+.arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.arc-orange {
+  stroke: var(--orange);
+}
+
+.arc-white {
+  stroke: var(--white);
+}
+
+.hero-ring .arc {
+  stroke-dasharray: 1;
+  animation: draw-arc 1.4s 0.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes draw-arc {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-photo {
+  position: relative;
+  width: auto;
+  height: min(calc(100svh - var(--header-height) - 112px), 820px);
+  min-height: 500px;
+  max-width: none;
+  /* O recorte tem mais respiro à esquerda: compensa para centralizar. */
+  translate: -3% 0;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* =========================================
+   FAIXA PRETA BORDADA (assinatura visual)
+   ========================================= */
+
+.belt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 32px;
+  min-height: 88px;
+  padding: 22px var(--page-padding);
+  background:
+    repeating-linear-gradient(
+        to bottom,
+        transparent 0 9px,
+        rgb(255 255 255 / 0.11) 9px 10px,
+        transparent 10px 11px
+      )
+      0 0 / 100% 100%,
+    var(--belt);
+  color: var(--gold);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-stretch: 68%;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.belt p,
+.belt a {
+  padding: 2px 12px;
+  background: var(--belt);
+}
+
+/* =========================================
+   SOBRE MIM
+   ========================================= */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 112px);
+  background: var(--paper);
+}
+
+.about h2 {
+  max-width: 10ch;
+}
+
+.about-text {
+  max-width: 58ch;
+  color: var(--text-soft);
+}
+
+.about-text p + p {
+  margin-top: 22px;
+}
+
+.about-text .about-lead {
+  color: var(--text);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* =========================================
+   JUDÔ EDUCAÇÃO
+   Tatame: área de segurança laranja em volta
+   da área central, que reúne as frentes.
+   ========================================= */
+
+.dojo {
+  padding: clamp(12px, 3vw, 44px)
+    max(12px, 3vw, calc((100vw - 1360px) / 2));
+  background: var(--orange);
+}
+
+.dojo-mat {
+  padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 76px)
+    clamp(20px, 3vw, 44px);
+  background: var(--blue-night);
+  color: var(--white);
+}
+
+.association {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.association-logo {
+  width: min(100%, 380px);
+  height: auto;
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--logo-white);
+  box-shadow: 14px 14px 0 var(--sand);
+}
+
+.association-copy h2 {
+  max-width: 14ch;
+}
+
+.association-copy > p {
+  max-width: 50ch;
+  margin-top: 26px;
+  color: #d5ddeb;
+  font-size: 1.2rem;
+}
+
+.values {
+  display: flex;
+  max-width: 540px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.values li {
+  padding: 5px 16px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
-.text-muted {
-  color: var(--muted);
+.fronts {
+  margin-top: clamp(48px, 7vw, 88px);
 }
 
-.image-placeholder {
-  position: relative;
-  display: flex;
-  min-height: 180px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px dashed #aaa9a3;
+.fronts > h3 {
+  margin-bottom: 22px;
+  font-size: 1.7rem;
+}
+
+/* Três placas de tatame, separadas pelas emendas. */
+.fronts ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fronts li {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--blue);
+}
+
+.fronts h4 {
+  min-height: 2.3em;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.fronts h4::after {
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin-top: 14px;
+  background: var(--orange);
+  content: "";
+}
+
+.fronts li h4 {
+  margin-bottom: 38px;
+}
+
+.fronts li p {
+  color: #dee5f0;
+  font-size: 1rem;
+}
+
+/* =========================================
+   TRAJETÓRIA
+   Formação em linhas rotuladas; experiência
+   em um painel próprio, cor de areia.
+   ========================================= */
+
+.formation,
+.experience {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.journey h3 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-stretch: 68%;
+  font-weight: 850;
+  line-height: 1.05;
+}
+
+.formation > h3 {
+  margin-bottom: 22px;
+}
+
+.formation-group {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 16px 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--sand);
+}
+
+.formation-group:last-child {
+  padding-bottom: 0;
+}
+
+.formation-group > h4 {
+  color: var(--blue);
+  font-size: 1.35rem;
+}
+
+.journey h5 {
+  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+.formation-group p {
+  max-width: 56ch;
+  color: var(--text-soft);
+}
+
+.rank {
+  padding: 26px 28px;
   background:
-    linear-gradient(135deg, transparent 49.7%, #deddd7 50%, transparent 50.3%),
-    linear-gradient(45deg, transparent 49.7%, #deddd7 50%, transparent 50.3%),
-    #f0efe9;
-  color: #77766f;
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 9px,
+      rgb(255 255 255 / 0.11) 9px 10px,
+      transparent 10px 11px
+    ),
+    var(--belt);
+  box-shadow: 10px 10px 0 var(--sand);
 }
 
-.image-placeholder span {
+.journey .rank h5 {
+  color: var(--gold);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-stretch: 66%;
+  font-weight: 850;
+}
+
+.formation-group .rank p {
+  color: var(--white);
+}
+
+.academic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+/* Progressão dos níveis, como as etapas de uma graduação. */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.levels li {
+  padding-top: 10px;
+  border-top: 8px solid #bdc7d9;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.levels li:nth-child(2) {
+  border-top-color: #8795b1;
+}
+
+.levels li:nth-child(3) {
+  border-top-color: #50628a;
+}
+
+.levels li:nth-child(4) {
+  border-top-color: var(--blue);
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 36px clamp(32px, 6vw, 88px);
+  padding: clamp(28px, 5vw, 64px);
+  background: var(--sand-light);
+}
+
+.years {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.years strong {
+  color: var(--blue);
+  font-size: clamp(5.5rem, 9vw, 8rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.years span {
+  max-width: 13ch;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.workplaces-intro {
+  margin-bottom: 18px;
+  color: var(--text-soft);
+}
+
+.workplaces {
+  border-top: 2px solid var(--blue-night);
+}
+
+.workplaces li {
   position: relative;
-  z-index: 1;
-  padding: 8px 12px;
-  background: var(--paper);
-  font-size: 10px;
+  padding: 14px 0 14px 28px;
+  border-bottom: 1px solid var(--sand);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.workplaces li::before {
+  position: absolute;
+  top: calc(14px + 0.75em - 5px);
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: var(--coral);
+  content: "";
+}
+
+/* =========================================
+   CONTATO E RODAPÉ
+   ========================================= */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 32px clamp(40px, 7vw, 112px);
+  background: var(--orange);
+  color: var(--blue-night);
+}
+
+.contact h2 {
+  max-width: 12ch;
+  font-size: clamp(3.75rem, 9vw, 8rem);
+}
+
+.contact p {
+  max-width: 44ch;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.contact .actions {
+  column-gap: 32px;
+}
+
+.contact-email {
+  border-bottom: 2px solid var(--blue-night);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
-.project-card {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease;
+.contact-email:hover {
+  border-bottom-color: var(--white);
 }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: #aaa9a3;
+.site-footer a {
+  border-bottom: 1px solid var(--gold);
+  font-size: 1rem;
+  letter-spacing: normal;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 11px;
-  font-size: 11px;
-  line-height: 1;
-}
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
 
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 700;
-}
+@media (max-width: 900px) {
+  .hero,
+  .about,
+  .association,
+  .experience,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.arrow-link span {
-  transition: transform 180ms ease;
-}
+  .hero {
+    gap: 0;
+  }
 
-.arrow-link:hover span {
-  transform: translate(3px, -3px);
+  .hero-copy {
+    padding: 44px 0 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(5rem, 23vw, 10rem);
+  }
+
+  .hero-photo {
+    width: min(100%, 520px);
+    height: auto;
+    min-height: 0;
+  }
+
+  .formation-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fronts ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fronts h4 {
+    min-height: 0;
+  }
+
+  .fronts li h4 {
+    margin-bottom: 18px;
+  }
 }
 
 @media (max-width: 640px) {
-  .page-shell {
-    width: min(100% - 32px, 1240px);
+  :root {
+    --header-height: 0px;
   }
 
-  .section {
-    padding-block: 76px;
+  body {
+    font-size: 1rem;
+  }
+
+  .site-header {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .navigation {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 12px;
+    font-size: 0.875rem;
+  }
+
+  .navigation .navigation-contact {
+    padding: 6px 14px;
+  }
+
+  .actions .button {
+    width: 100%;
+  }
+
+  .belt {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 26px;
+    padding-bottom: 26px;
+  }
+
+  .belt p,
+  .belt a {
+    padding-left: 0;
+  }
+
+  .academic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rank {
+    padding: 22px 20px;
+  }
+
+  .experience {
+    padding: 28px 20px;
+  }
+
+  .levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
   }
 }
 
+@media (max-width: 360px) {
+  :root {
+    --page-padding: 18px;
+  }
+
+  .navigation {
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+
+  .navigation .navigation-contact {
+    padding: 4px 10px;
+  }
+}
+
+/* =========================================
+   INTERAÇÕES
+   Transições e movimento só para quem não
+   pediu redução de movimento no sistema.
+   ========================================= */
+
+.site-footer a:hover {
+  border-bottom-color: var(--white);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation a,
+  .contact-email,
+  .site-footer a {
+    transition: color 220ms ease, background-color 220ms ease,
+      border-color 220ms ease, translate 220ms ease;
+  }
+
+  .button {
+    transition: background-color 220ms ease, color 220ms ease,
+      border-color 220ms ease, translate 220ms ease, box-shadow 220ms ease;
+  }
+
+  .brand-logo {
+    transition: rotate 350ms ease, box-shadow 350ms ease;
+  }
+
+  .hero-ring {
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .association-logo,
+  .rank {
+    transition: translate 350ms ease, box-shadow 350ms ease;
+  }
+
+  .values li,
+  .fronts li,
+  .workplaces li,
+  .levels li {
+    transition: translate 280ms ease, background-color 280ms ease,
+      border-color 280ms ease;
+  }
+
+  .fronts h4::after {
+    transform-origin: left;
+    transition: scale 350ms ease;
+  }
+
+  .workplaces li::before {
+    transition: rotate 280ms ease;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    translate: 0 -3px;
+    box-shadow: 0 8px 18px rgb(4 10 24 / 0.22);
+  }
+
+  .button:active {
+    translate: 0;
+    box-shadow: none;
+  }
+
+  .navigation .navigation-contact:hover,
+  .contact-email:hover {
+    translate: 0 -2px;
+  }
+
+  .brand:hover .brand-logo {
+    rotate: -8deg;
+  }
+
+  /* Os arcos giram de leve em torno do sensei. */
+  .hero-visual:hover .hero-ring {
+    transform: translate(-50%, -50%) rotate(10deg);
+  }
+
+  .association-logo:hover,
+  .rank:hover {
+    translate: -3px -3px;
+  }
+
+  .association-logo:hover {
+    box-shadow: 19px 19px 0 var(--sand);
+  }
+
+  .rank:hover {
+    box-shadow: 14px 14px 0 var(--sand);
+  }
+
+  .values li:hover {
+    translate: 0 -2px;
+    border-color: var(--orange);
+  }
+
+  .fronts li:hover {
+    translate: 0 -6px;
+  }
+
+  .fronts li:hover h4::after {
+    scale: 1.8 1;
+  }
+
+  .workplaces li:hover {
+    translate: 5px 0;
+  }
+
+  .workplaces li:hover::before {
+    rotate: 45deg;
+  }
+
+  .levels li:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* Entrada dos blocos na rolagem (ver reveal.tsx). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity 700ms ease,
+      translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* =========================================
+   MENOS MOVIMENTO
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-ring .arc {
+    animation: none;
   }
 }
